@@ -58,6 +58,14 @@
                                         ])
                                     @break
 
+                                    @case('mediaRequest')
+                                        @include('admin.pages.request.forms.media-form', [
+                                            'data' => $data,
+                                            'head' => 'Edit',
+                                            'required' => '',
+                                        ])
+                                    @break
+
                                     @default
                                         @include('admin.pages.request.forms.form', [
                                             'data' => $data,

@@ -123,19 +123,19 @@
                 </form>
             </div>
             <div>
-                <h3 class="text-2xl font-medium text-white mb-4">Useful Contacts</h3>
-                <div class="grid sm:grid-cols-4 gap-6">
+                {{-- <h3 class="text-2xl font-medium text-white mb-4">Useful Contacts</h3> --}}
+                <div class="grid sm:grid-cols-4 gap-4">
                     @foreach ($data['useful'] as $item)
                     <div class="flex flex-col gap-1">
-                        <h4 class="font-bold text-base text-secondary">{{ $item['nameEn'] }}</h4>
-                        <div class="flex items-center gap-2 text-white font-medium text-sm">
+                        <h4 class="font-bold text-2xl text-secondary">{{ $item['nameEn'] }}</h4>
+                        <div class="flex items-center gap-2 text-white font-medium text-lg">
                             <i class="fa-solid fa-location-arrow"></i><span>{{ $item['addressEn'] }}</span>
                         </div>
-                        <div class="flex items-center gap-2 text-white font-medium text-sm">
+                        <div class="flex items-center gap-2 text-white font-medium text-lg">
                             <i class="fa-solid fa-phone"></i><span> <a href="tel:{{ $item['phone'] }}">{{ $item['phone']
                                     }}</a></span>
                         </div>
-                        <div class="flex items-center gap-2 text-white font-medium text-sm">
+                        <div class="flex items-center gap-2 text-white font-medium text-lg">
                             <i class="fa-solid fa-envelope"></i><span><a href="mailto:{{ $item['email'] }}">{{
                                     $item['email'] }}</a></span>
                         </div>

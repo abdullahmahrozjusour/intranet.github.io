@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Intranet</title>
 
-    <link rel="icon" type="image/x-icon" href="{{ asset('theme/media/images/favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('theme/media/images/favicon.png') }}">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&amp;display=swap" rel="stylesheet">

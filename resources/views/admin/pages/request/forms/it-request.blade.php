@@ -27,7 +27,7 @@
                     <div class=" bg-white px-6 py-4 shadow-lg  rounded-lg  mx-auto max-w-[700px]  ">
 
                         <div
-                            class="bg-secondary mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
+                            class="bg-[#8d1942] mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
                             <span cl>تفاصيل الطلب </span>
                             {{-- <span class="font-shubuk">معلومات مقدم الطلب</span> --}}
                         </div>
@@ -51,17 +51,17 @@
                                     <input type="input" class="in-input w-full" name="department"
                                         value="{{ $data['department'] ?? old('department') }}">
                                 </div>
-                                <div class="  gap-2">
+                                <div class="gap-2">
                                     <label for="jobTitle" class="whitespace-nowrap font-shubuk">المسمى الوظيفي:</label>
                                     <input type="input" class="in-input w-full" name="jobTitle"
                                         value="{{ $data['jobTitle'] ?? old('jobTitle') }}">
                                 </div>
-                                <div class="  gap-2">
+                                <div class="gap-2">
                                     <label for="contact" class="whitespace-nowrap font-shubuk">رقم الاتصال: </label>
                                     <input type="phone" class="in-input w-full" name="contact"
                                         value="{{ $data['contact'] ?? old('contact') }}">
                                 </div>
-                                <div class="  gap-2">
+                                <div class="gap-2">
                                     <label for="administration" class="whitespace-nowrap font-shubuk">الادارة:</label>
                                     <input type="input" class="in-input w-full" name="administration"
                                         value="{{ $data['administration'] ?? old('administration') }}">
@@ -259,7 +259,7 @@
                             </div>
 
                             <div class="mt-4 mb-1 font-semibold font-shubuk">التواصل:</div>
-                            <div class="grid grid-cols-3 gap-4  justify-between bg-gray-100 py-3 px-4 rounded-lg">
+                            <div class="grid grid-cols-3 gap-4 justify-between bg-gray-100 py-3 px-4 rounded-lg">
                                 @php
                                     $requestCommunication = $data['communication'] ?? [];
                                 @endphp
@@ -341,11 +341,12 @@
                                     <span class="font-shubuk">تفاصيل اضافية:</span>
                                 </label>
                                 <textarea class="in-input" cols="2" row="2" id="addtional" name="addtional"
-                                    placeholder="Additional details: ">{{ $data['addtional' ?? old('addtional')] }}</textarea>
+                                    placeholder="Additional details: ">{{ $data['addtional' ?? old('addtional')] }}
+                                </textarea>
                             </div>
 
                             <div
-                                class="  bg-secondary mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
+                                class="  bg-[#8d1942] mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
                                 {{-- <span cl>IT Request From </span> --}}
                                 <span class="font-shubuk">الموافقات</span>
                             </div>
@@ -422,12 +423,14 @@
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التوقيع:</label>
-                                            <input type="date" class="in-input w-full" name="date" value="{{ $data['date' ?? old('date')] }}">
+                                            <input type="date" class="in-input w-full" name="date"
+                                                value="{{ $data['date' ?? old('date')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التاريخ:</label>
-                                            <input type="input" class="in-input w-full" name="signature" value="{{ $data['signature' ?? old('signature')] }}">
+                                            <input type="input" class="in-input w-full" name="signature"
+                                                value="{{ $data['signature' ?? old('signature')] }}">
                                         </div>
                                     </div>
                                 </div>
@@ -438,28 +441,33 @@
                                         <div class="form-group ">
                                             <label for="acknowledgment_name"
                                                 class="whitespace-nowrap font-shubuk">الاسم:</label>
-                                            <input type="input" class="in-input w-full" name="acknowledgment_name" value="{{ $data['acknowledgment_name' ?? old('acknowledgment_name')] }}">
+                                            <input type="input" class="in-input w-full" name="acknowledgment_name"
+                                                value="{{ $data['acknowledgment_name' ?? old('acknowledgment_name')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for="acknowledgment_job"
                                                 class="whitespace-nowrap font-shubuk">المسمى الوظيفي:</label>
-                                            <input type="input" class="in-input w-full" name="acknowledgment_job" value="{{ $data['acknowledgment_job' ?? old('acknowledgment_job')] }}">
+                                            <input type="input" class="in-input w-full" name="acknowledgment_job"
+                                                value="{{ $data['acknowledgment_job' ?? old('acknowledgment_job')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for="acknowledgment_management"
                                                 class="whitespace-nowrap font-shubuk">الإدارة:</label>
-                                            <input type="input" class="in-input w-full" value="{{ $data['acknowledgment_management' ?? old('acknowledgment_management')] }}"
+                                            <input type="input" class="in-input w-full"
+                                                value="{{ $data['acknowledgment_management' ?? old('acknowledgment_management')] }}"
                                                 name="acknowledgment_management">
                                         </div>
                                         <div class="form-group ">
                                             <label for="acknowledgment_date"
                                                 class="whitespace-nowrap font-shubuk">التاريخ:</label>
-                                            <input type="date" class="in-input w-full" name="acknowledgment_date" value="{{ $data['acknowledgment_date' ?? old('acknowledgment_date')] }}">
+                                            <input type="date" class="in-input w-full" name="acknowledgment_date"
+                                                value="{{ $data['acknowledgment_date' ?? old('acknowledgment_date')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التوقيع:</label>
-                                            <input type="input" class="in-input w-full" value="{{ $data['acknowledgment_Signature' ?? old('acknowledgment_Signature')] }}"
+                                            <input type="input" class="in-input w-full"
+                                                value="{{ $data['acknowledgment_Signature' ?? old('acknowledgment_Signature')] }}"
                                                 name="acknowledgment_Signature">
                                         </div>
                                     </div>
@@ -470,27 +478,32 @@
 
                                         <div class="form-group ">
                                             <label for="" class="whitespace-nowrap font-shubuk">الاسم:</label>
-                                            <input type="input" class="in-input w-full" name="IS_name" value="{{ $data['IS_name' ?? old('IS_name')] }}">
+                                            <input type="input" class="in-input w-full" name="IS_name"
+                                                value="{{ $data['IS_name' ?? old('IS_name')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for="" class="whitespace-nowrap font-shubuk">المسمى
                                                 الوظيفي:</label>
-                                            <input type="input" class="in-input w-full" name="IS_title" value="{{ $data['IS_title' ?? old('IS_title')] }}">
+                                            <input type="input" class="in-input w-full" name="IS_title"
+                                                value="{{ $data['IS_title' ?? old('IS_title')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for="IS_management"
                                                 class="whitespace-nowrap font-shubuk">الإدارة:</label>
-                                            <input type="input" class="in-input w-full" name="IS_management" value="{{ $data['IS_management' ?? old('IS_management')] }}">
+                                            <input type="input" class="in-input w-full" name="IS_management"
+                                                value="{{ $data['IS_management' ?? old('IS_management')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التاريخ:</label>
-                                            <input type="date" class="in-input w-full" name="IS_date" value="{{ $data['IS_date' ?? old('IS_date')] }}">
+                                            <input type="date" class="in-input w-full" name="IS_date"
+                                                value="{{ $data['IS_date' ?? old('IS_date')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التوقيع:</label>
-                                            <input type="input" class="in-input w-full" name="IS_sign" value="{{ $data['IS_sign' ?? old('IS_sign')] }}">
+                                            <input type="input" class="in-input w-full" name="IS_sign"
+                                                value="{{ $data['IS_sign' ?? old('IS_sign')] }}">
                                         </div>
                                     </div>
 
@@ -499,7 +512,7 @@
                             </div>
 
                             <div
-                                class="  bg-secondary mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
+                                class="  bg-[#8d1942] mt-4 px-4 py-2 font-semibold text-md uppercase rounded-md text-white flex items-center justify-center gap-2">
                                 {{-- <span cl>IT Request From </span> --}}
                                 <span class="font-shubuk">معلومات</span>
                             </div>
@@ -510,22 +523,26 @@
 
                                         <div class="form-group ">
                                             <label for="" class="whitespace-nowrap font-shubuk">الاسم:</label>
-                                            <input type="input" class="in-input w-full" name="infor_name"  value="{{ $data['infor_name' ?? old('infor_name')] }}">
+                                            <input type="input" class="in-input w-full" name="infor_name"
+                                                value="{{ $data['infor_name' ?? old('infor_name')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for="" class="whitespace-nowrap font-shubuk">المسمى
                                                 الوظيفي:</label>
-                                            <input type="input" class="in-input w-full" name="infor_job"  value="{{ $data['infor_job' ?? old('infor_job')] }}">
+                                            <input type="input" class="in-input w-full" name="infor_job"
+                                                value="{{ $data['infor_job' ?? old('infor_job')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التاريخ:</label>
-                                            <input type="date" class="in-input w-full" name="infor_date"  value="{{ $data['infor_date' ?? old('infor_date')] }}">
+                                            <input type="date" class="in-input w-full" name="infor_date"
+                                                value="{{ $data['infor_date' ?? old('infor_date')] }}">
                                         </div>
                                         <div class="form-group ">
                                             <label for=""
                                                 class="whitespace-nowrap font-shubuk">التوقيع:</label>
-                                            <input type="input" class="in-input w-full" name="infor_sign"  value="{{ $data['infor_sign' ?? old('infor_sign')] }}">
+                                            <input type="input" class="in-input w-full" name="infor_sign"
+                                                value="{{ $data['infor_sign' ?? old('infor_sign')] }}">
                                         </div>
                                     </div>
                                 </div>

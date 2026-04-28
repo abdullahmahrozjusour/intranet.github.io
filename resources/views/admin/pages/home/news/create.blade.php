@@ -28,7 +28,7 @@
 
                     <!--begin::Body-->
                     <div class="card-body pt-6">
-                        <form action="{{ route('admin.home.news.store') }}" method="post"
+                        <form action="{{ route('admin.home.news.store') }}" method="POST"
                             class="form d-flex flex-column flex-lg-row fv-plugins-bootstrap5 fv-plugins-framework"
                             enctype="multipart/form-data">
                             @csrf

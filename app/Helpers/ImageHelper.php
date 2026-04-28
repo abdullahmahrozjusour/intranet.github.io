@@ -2,7 +2,11 @@
 
 namespace App\Helpers;
 
-class ImageHelper{
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Contracts\Filesystem\Filesystem;
+
+class ImageHelper
+{
     /**
      * image upload
      *
@@ -10,10 +14,23 @@ class ImageHelper{
      * @param string $path
      * @return void
      */
-    static function uploadDocument(?object $file, string $path): string
+
+    static function uploadDocument($file, string $path): string
     {
-        $fileName = 'INTRANET-'. time() . '-' . str_replace(' ','-',$file->getClientOriginalName());
-        $file->storeAs("public/$path",$fileName);
+        $path = trim($path, '/');
+
+        $fileName = 'INTRANET-' . time() . '-' . preg_replace('/[^A-Za-z0-9.\-]/', '-', $file->getClientOriginalName());
+
+        $stream = fopen($file->getRealPath(), 'r');
+
+        Storage::disk('public')->writeStream(
+            $path . '/' . $fileName,
+            $stream
+        );
+
+        if (is_resource($stream)) {
+            fclose($stream);
+        }
 
         return $fileName;
     }

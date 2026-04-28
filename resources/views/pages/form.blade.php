@@ -11,6 +11,7 @@
                             <li><a href="#graphicDesing" class="tab-req text-secondary">Graphic design request </a></li>
                             <li><a href="#changeReq" class="tab-req ">Change Request Form </a></li>
                             <li><a href="#ItForm" class="tab-req">IT Form </a></li>
+                            <li><a href="#mediaForm" class="tab-req">Media Form </a></li>
                         </ul>
                     </div>
                 </div>
@@ -25,7 +26,9 @@
                     <div id="ItForm" style="display: none">
                         @include('pages.forms.it-form')
                     </div>
-
+                    <div id="mediaForm" style="display: none">
+                        @include('pages.forms.media-form')
+                    </div>
                 </div>
             </div>
         </div>
@@ -87,6 +90,16 @@
                 $('.subscribe').prop('checked', false);
                 $(this).prop('checked', true);
             })
+
+            $(document).on('change', '.mco', function() {
+                $('.mco').prop('checked', false);
+                $(this).prop('checked', true);
+            })
+            $(document).on('change', '.mcom', function() {
+                $('.mcom').prop('checked', false);
+                $(this).prop('checked', true);
+            })
+            
 
             function activateTabByHash(hash) {
                 if (hash) {
@@ -169,7 +182,9 @@
     <script>
         const signaturePads = {
             'signature-pad-1': new SignaturePad(document.getElementById('signature-pad-1')),
-            'signature-pad-2': new SignaturePad(document.getElementById('signature-pad-2'))
+            'signature-pad-1': new SignaturePad(document.getElementById('signature-pad-2')),
+            'signature-pad-1': new SignaturePad(document.getElementById('signature-pad-3')),
+            'signature-pad-2': new SignaturePad(document.getElementById('signature-pad-4'))
         };
 
         // Handle clear buttons
@@ -181,27 +196,27 @@
         });
 
         // On form submit, store base64 signatures in hidden inputs
-        document.querySelector('form').addEventListener('submit', function(e) {
-            let allValid = true;
+        // document.querySelector('form').addEventListener('submit', function(e) {
+        //     let allValid = true;
 
-            if (!signaturePads['signature-pad-1'].isEmpty()) {
-                document.getElementById('managerSignature').value = signaturePads['signature-pad-1'].toDataURL();
-            } else {
-                alert("Please provide Manager's signature.");
-                allValid = false;
-            }
+        //     if (!signaturePads['signature-pad-1'].isEmpty()) {
+        //         document.getElementById('managerSignature').value = signaturePads['signature-pad-1'].toDataURL();
+        //     } else {
+        //         alert("Please provide Manager's signature.");
+        //         allValid = false;
+        //     }
 
-            if (!signaturePads['signature-pad-2'].isEmpty()) {
-                document.getElementById('marketingSignature').value = signaturePads['signature-pad-2'].toDataURL();
-            } else {
-                alert("Please provide Marketing's signature.");
-                allValid = false;
-            }
+        //     if (!signaturePads['signature-pad-2'].isEmpty()) {
+        //         document.getElementById('marketingSignature').value = signaturePads['signature-pad-2'].toDataURL();
+        //     } else {
+        //         alert("Please provide Marketing's signature.");
+        //         allValid = false;
+        //     }
 
-            if (!allValid) {
-                e.preventDefault(); // stop form submission if any signature is missing
-            }
-        });
+        //     if (!allValid) {
+        //         e.preventDefault(); 
+        //     }
+        // });
         $(document).ready(function() {
             var date = new Date()
             $('#requestDate').val(date.toLocaleDateString())

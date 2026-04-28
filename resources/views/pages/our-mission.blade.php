@@ -1,53 +1,87 @@
 @extends('layouts.master_layout')
 
 @section('content')
-
-    <div class="bg-bubble bg-primary">
+    <div class="bg-bubble bg-[#bfc0c1]">
         <div class="container">
-            <h3 class="font-bold text-3xl lg:text-4xl text-white text-center mb-4 pt-14">
+            <h3 class="font-bold text-3xl lg:text-4xl text-primary text-left mb-8 pt-14">
                 {!! html_entity_decode($data['titleEn']) !!}
             </h3>
-            <p class="max-w-[700px] mx-auto text-center text-white text-sm lg:text-base">
-                {{ $data['descEn'] }}
-            </p>
-            <div class="grid lg:grid-cols-3 gap-6 py-8">
+            <div class="bg-[#e2e2e2] flex items-center justify-between p-8 gap-6">
+                <p class=" mx-auto text-[#212529] text-sm lg:text-base text-justify">
+                    {{ $data['descEn'] }}
+                </p>
+                <div class="max-w-[25%]">
+                    <img src="{{ asset('assets/imgs/jusour_logo-02.png') }}" class="max-w-full h-auto" alt="">
+
+                </div>
+            </div>
+            <div class="grid lg:grid-cols-2   py-8">
                 @foreach ($data['data'] as $key => $item)
                     @php
-                        $titleArray = explode(' ',$item['titleEn']);
+                        $titleArray = explode(' ', $item['titleEn']);
                     @endphp
-                    <div class="hover-mv flex flex-col justify-between items-center text-center hover:bg-secondary  hover:shadow-md text-white p-4 rounded-xl ">
-                        <div>
-                            @if(file_exists(public_path('assets/imgs/'.$item['logo'])))
-                                <img src="{{ asset('assets/imgs/'.$item['logo']) }}" class="mx-auto" alt="{{ $item['logo'] }}">
-                            @elseif(file_exists(public_path('storage/uploads/pages/'.$item['logo'])))
-                                <img class="mx-auto" src="{{ asset('storage/uploads/pages/'.$item['logo']) }}" alt="{{ $item['logo'] }}">
-                            @else
-                                <img class="mx-auto" src="{{ asset('assets/imgs/avatar.png') }}" alt="avatar.png">
-                            @endif
-                            <div class="uppercase font-bold text-2xl my-4 ">
-                                @foreach ($titleArray as $k => $title)
-                                    @if($k % 2 == 0)
-                                        {{ $title }}
+                    <div class="px-4">
+                        <div
+                            class="hover-mv flex flex-col justify-between items-center text-left hover:bg-secondary  hover:shadow-md text-white px-8 py-12  bg-secondary">
+                            <div class="w-full flex gap-8">
+                                <div class="min-h-[136px] min-w-[136px]">
+                                    @if (file_exists(public_path('assets/imgs/' . $item['logo'])))
+                                        <img src="{{ asset('assets/imgs/' . $item['logo']) }}" class="mx-auto"
+                                            alt="{{ $item['logo'] }}">
+                                    @elseif(file_exists(public_path('storage/uploads/pages/' . $item['logo'])))
+                                        <img class="mx-auto" src="{{ asset('storage/uploads/pages/' . $item['logo']) }}"
+                                            alt="{{ $item['logo'] }}">
                                     @else
-                                     <span class="text-secondary"> {{ $title }}</span>
+                                        <img class="mx-auto" src="{{ asset('assets/imgs/avatar.png') }}" alt="avatar.png">
                                     @endif
-                                @endforeach
+                                </div>
+
+                                <div class="text-sm font-light  text-white">
+                                    <div class=" font-bold text-2xl mb-4 text-white">
+                                        @foreach ($titleArray as $k => $title)
+                                            @if ($k % 2 == 0)
+                                                {{ $title }}
+                                            @else
+                                                <span class="text-white"> {{ $title }}</span>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                    <div class="text-justify text-base">
+                                        {{ $item['descEn'] }}
+                                    </div>
+                                </div>
                             </div>
-                            <div class="text-sm font-light max-w-[320px] ">
-                                {{ $item['descEn'] }}
-                            </div>
-                        </div>
-                        @if(file_exists(public_path('assets/imgs/'.$item['logo'])))
+                            {{-- @if (file_exists(public_path('assets/imgs/' . $item['logo'])))
                             <img src="{{ asset('assets/imgs/'.$item['logo']) }}" class="max-w-16 lg:mt-16" alt="{{ $item['logo'] }}">
                         @elseif(file_exists(public_path('storage/uploads/pages/'.$item['logo'])))
                             <img class="max-w-16 lg:mt-16" src="{{ asset('storage/uploads/pages/'.$item['logo']) }}" alt="{{ $item['logo'] }}">
                         @else
                             <img class="max-w-16 lg:mt-16" src="{{ asset('assets/imgs/avatar.png') }}" alt="avatar.png">
-                        @endif
+                        @endif --}}
+                        </div>
                     </div>
                 @endforeach
+                <div class="col-span-3  mt-8 px-4">
+                    <div class="text-white px-8 py-12 bg-secondary text-center">
+                        <figure class="mb-4 about-core"> <img class="img-fluid"
+                                src="{{ asset('assets/imgs/core-values.svg') }}" width="136" height="136">
+                        </figure>
+                        <h3 class="font-bold text-2xl mb-4 text-white">
+                            Our Values
+                        </h3>
+                        <p class="  text-base mb-4 text-center">People, Empowerment, Sustainable Innovative Future</p>
+                        <p class="  text-base text-center">
+                            At Jusour, people are at the heart of everything we do. Through our tailored programs, we
+                            empower
+                            individuals and organizations alike, unlocking new horizons for personal, professional, and
+                            economic
+                            growth. Together, we are building the foundation for Qatar’s future—a future rooted in
+                            innovation,
+                            inclusivity, and sustainability.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-
 @endsection

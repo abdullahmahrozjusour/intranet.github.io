@@ -14,6 +14,29 @@
         @apply flex flex-col items-center gap-4
     }
 
+    #autocomplete-input {
+
+        position: absolute;
+        inset-inline-end: 0;
+        width: 0%;
+        height: 46px;
+        top: -2px;
+        border-radius: 30px;
+        padding: 0;
+        color: #fff;
+        background: #192352;
+        border: 0;
+        outline: 0;
+        transition: all 300ms;
+    }
+
+    .search-bar.active #autocomplete-input {
+        width: 100%;
+        padding-inline: 25px 45px;
+        padding-block: 10px;
+        border: 2px solid #fff;
+    }
+
     .menu {
         @apply m-0 p-0 lg:flex hidden gap-4 items-center;
         justify-content: center;
@@ -26,7 +49,9 @@
             &.active,
             &:hover {
                 a {
-                    @apply text-secondary;
+                    /* @apply text-secondary; */
+                    background: #bfc0c1;
+                    color: #192352;
                 }
             }
         }
@@ -67,7 +92,8 @@
             margin-bottom: 1rem;
 
             li {
-                font-size: 14px;    
+                font-size: 14px;
+
                 strong {
                     @apply text-sm;
                 }

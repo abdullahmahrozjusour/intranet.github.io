@@ -27,9 +27,9 @@ abstract class CoreRepository implements CoreInterface
     }
 
 
-    public function paginateWithOrder($order_name,$order_value,$entries)
+    public function paginateWithOrder($order_name, $order_value, $entries)
     {
-        return $this->model()->orderBy($order_name,$order_value)->paginate($entries);
+        return $this->model()->orderBy($order_name, $order_value)->paginate($entries);
     }
 
 
@@ -79,5 +79,10 @@ abstract class CoreRepository implements CoreInterface
     public function where($array = [])
     {
         return $this->model()->where($array)->get();
+    }
+
+    public function find($id)
+    {
+        return $this->model->find($id);
     }
 }

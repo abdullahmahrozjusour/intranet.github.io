@@ -23,9 +23,9 @@ class RequestController extends Controller
     {
         $this->request = $request;
         $this->middleware('auth');
-        // $this->middleware('permission:view-request', ['only' => ['index']]);
-        // $this->middleware('permission:edit-request', ['only' => ['edit','update']]);
-        // $this->middleware('permission:audit-request', ['only' => ['audit']]);
+        $this->middleware('permission:view-request', ['only' => ['index']]);
+        $this->middleware('permission:edit-request', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:audit-request', ['only' => ['audit']]);
     }
 
     /**
@@ -34,14 +34,25 @@ class RequestController extends Controller
     public function index()
     {
         $data = $this->request->paginateWithOrder('created_at', 'DESC', 12);
+
         foreach ($data as $key => $value) {
-            $meta = json_decode($value->meta, true);
-            foreach ($meta as $key2 => $value2) {
-                $data[$key][$key2] = $value2;
+            $meta = $value->meta;
+
+            // Ensure $meta is an array
+            if (is_string($meta)) {
+                $meta = json_decode($meta, true);
+            }
+
+            if (is_array($meta)) {
+                foreach ($meta as $key2 => $value2) {
+                    $data[$key][$key2] = $value2;
+                }
             }
         }
+
         return view('admin.pages.request.request.index', compact('data'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -68,10 +79,21 @@ class RequestController extends Controller
     {
         $data = $this->request->show($id);
 
-        $meta = json_decode($data->meta, true) ?? [];
+        $meta = $data->meta;
 
-        foreach ($meta as $key2 => $value2) {
-            $data[$key2] = $value2;
+        // Decode only if it's a string
+        if (is_string($meta)) {
+            $meta = json_decode($meta, true) ?? [];
+        } elseif (!is_array($meta)) {
+            // Fallback in case it's null or some other type
+            $meta = [];
+        }
+
+        // Merge meta into $data
+        if (is_array($meta)) {
+            foreach ($meta as $key2 => $value2) {
+                $data[$key2] = $value2;
+            }
         }
         // dd($data);
 
@@ -79,6 +101,7 @@ class RequestController extends Controller
             'data' => $data
         ]);
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -172,6 +195,19 @@ class RequestController extends Controller
     }
 
 
+    public function mediaFormSubmit(HttpRequest $request)
+    {
+
+        $request->validate([
+            // 'requestDate' => 'required|max:255',
+            // 'requestId' => 'nullable|max:255',
+            'applicantName' => 'required',
+            'applicantContactNumber' => 'nullable|max:255',
+            'applicantEmail' => 'nullable|max:255',
+            'department' => '', 
+        ],);
+    }
+
 
     public function update(HttpRequest $request, string $id)
     {
@@ -188,14 +224,23 @@ class RequestController extends Controller
                 case 'ItForm':
                     $this->itRequestSubmit($request);
                     break;
+                case 'mediaRequest':
+                    $this->mediaFormSubmit($request);
+                    break;
                 default:
             }
 
-            // $this->requestFormSubmit($request);
-
             // Fetch existing data
             $existing = $this->request->show($id);
-            $existingMeta = json_decode($existing->meta ?? '{}', true);
+
+            $existingMeta = $existing->meta;
+
+            // Ensure $existingMeta is an array
+            if (is_string($existingMeta)) {
+                $existingMeta = json_decode($existingMeta, true) ?? [];
+            } elseif (!is_array($existingMeta)) {
+                $existingMeta = [];
+            }
 
             // Get new input and merge
             $newMeta = $request->except(['_token', '_method', 'requestId']);
@@ -206,6 +251,8 @@ class RequestController extends Controller
                 'meta' => json_encode($mergedMeta),
                 'type' => $type,
             ];
+
+            // dd($requestData);
 
             // Update logic
             $this->request->update($id, $requestData);
@@ -219,6 +266,7 @@ class RequestController extends Controller
                 ->with('error', $th->getMessage());
         }
     }
+
 
 
 

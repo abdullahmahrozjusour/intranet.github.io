@@ -76,8 +76,7 @@ function drawOrganizationChart(params) {
         .tree()
         .nodeSize([attrs.nodeWidth + 40, attrs.nodeHeight]);
     var diagonal = d3.svg.diagonal().projection(function (d) {
-        debugger;
-        return [d.x + attrs.nodeWidth / 2, d.y + attrs.nodeHeight / 2];
+        return [d.x + attrs.nodeWidth / 2, d.y];
     });
 
     var zoomBehaviours = d3.behavior
@@ -85,14 +84,27 @@ function drawOrganizationChart(params) {
         .scaleExtent(attrs.minMaxZoomProportions)
         .on("zoom", redraw);
 
-    var svg = d3
+    var svgElement = d3
         .select(attrs.selector)
         .append("svg")
         .attr("width", attrs.width)
         .attr("height", attrs.height)
-        .call(zoomBehaviours)
+        .call(zoomBehaviours);
+
+    svgElement
+        .on("mousedown.zoom", null)
+        .on("touchstart.zoom", null)
+        .on("touchmove.zoom", null)
+        .on("touchend.zoom", null)
+        .on("dblclick.zoom", null);
+
+    var svg = svgElement
         .append("g")
-        .attr("transform", "translate(" + attrs.width / 2 + "," + 20 + ")");
+        .attr("transform", "translate(" + attrs.width / 2 + "," + attrs.rootNodeTopMargin + ")");
+
+    // Sync zoom behavior with initial centered position
+    zoomBehaviours.translate([attrs.width / 2, attrs.rootNodeTopMargin]);
+    zoomBehaviours.scale(1);
 
     //necessary so that zoom knows where to zoom and unzoom from
     zoomBehaviours.translate([
@@ -138,6 +150,20 @@ function drawOrganizationChart(params) {
         nodes.forEach(function (d) {
             d.y = d.depth * attrs.linkLineSize;
         });
+
+        if (!param) {
+            var rootNode;
+            nodes.forEach(function (d) {
+                if (d.depth === 0) rootNode = d;
+            });
+            if (rootNode) {
+                var centerX = attrs.width / 2 - rootNode.x - attrs.nodeWidth / 2;
+                var centerY = attrs.rootNodeTopMargin;
+                svg.attr("transform", "translate(" + centerX + "," + centerY + ")");
+                zoomBehaviours.translate([centerX, centerY]);
+                zoomBehaviours.scale(1);
+            }
+        }
 
         // Update the nodes…
         var node = svg.selectAll("g.node").data(nodes, function (d) {
@@ -356,27 +382,29 @@ function drawOrganizationChart(params) {
         });
 
         // Enter any new links at the parent's previous position.
+        // Enter any new links at the parent's previous position.
         link
             .enter()
             .insert("path", "g")
             .attr("class", "link")
-            .attr("x", attrs.nodeWidth / 2)
-            .attr("y", attrs.nodeHeight / 2)
             .attr("d", function (d) {
                 var o = {
-                    x: source.x0,
-                    y: source.y0
+                    x: source.x0 !== undefined ? source.x0 : source.x,
+                    y: source.y0 !== undefined ? source.y0 : source.y
                 };
-                return diaonal({
+                return diagonal({
                     source: o,
                     target: o
                 });
             });
 
         // Transition links to their new position.
-        link.transition().duration(attrs.duration).attr("d", diagonal);
+        link
+            .transition()
+            .duration(attrs.duration)
+            .attr("d", diagonal);
 
-        // Transition exiting nodes to the parent's new position.
+        // Transition exiting links to the parent's new position.
         link
             .exit()
             .transition()
@@ -385,7 +413,7 @@ function drawOrganizationChart(params) {
                 var o = {
                     x: source.x,
                     y: source.y
-                }; g
+                };
                 return diagonal({
                     source: o,
                     target: o
@@ -573,6 +601,11 @@ function drawOrganizationChart(params) {
             d.children = d._children;
             d._children = null;
         }
+
+        // Ensure source position is set before update
+        d.x0 = d.x;
+        d.y0 = d.y;
+
         update(d);
     }
 
@@ -580,10 +613,14 @@ function drawOrganizationChart(params) {
 
     //Redraw for zoom
     function redraw() {
-        //console.log("here", d3.event.translate, d3.event.scale);
+        var scale = d3.event.scale;
+        var t = zoomBehaviours.translate();
+
+        zoomBehaviours.translate(t);
+
         svg.attr(
             "transform",
-            "translate(" + d3.event.translate + ")" + " scale(" + d3.event.scale + ")"
+            "translate(" + t + ") scale(" + scale + ")"
         );
     }
 

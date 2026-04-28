@@ -13,4 +13,6 @@ interface CoreInterface {
     public function storeOrUpdate($priKeyVal, $params = []);
     public function destroy($id);
     public function where($array = []);
+    public function find($id);
+
 }

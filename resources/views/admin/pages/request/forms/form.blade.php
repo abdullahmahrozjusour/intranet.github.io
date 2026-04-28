@@ -38,6 +38,15 @@
 
     }
 
+    .input-sm {
+        @apply border border-gray-400 bg-[#e9edff] rounded-none p1 h-[24px];
+
+        &:focus,
+        &:focus-visible {
+            @apply border-primary outline-primary;
+        }
+    }
+
     textarea.in-input {
         @apply h-[80px] resize-none;
     }

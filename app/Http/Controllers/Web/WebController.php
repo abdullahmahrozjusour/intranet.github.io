@@ -7,6 +7,8 @@ use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\Country;
 use App\Models\Modal;
+use App\Models\Role;
+use App\Models\User;
 use App\Repositories\MissionVision\MissionVisionInterface;
 use App\Repositories\Announcement\AnnouncementInterface;
 use App\Repositories\CeoMessage\CeoMessageInterface;
@@ -24,6 +26,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
 class WebController extends Controller
@@ -185,12 +188,15 @@ class WebController extends Controller
     {
         $data = [];
         if (config('app.locale') == 'ar') {
-            $data['name'] = $organ->nameAr;
-            $data['positionName'] = $organ->designationAr;
+            // $data['name'] = $organ->nameAr;
+            // $data['name'] = $organ->nameAr;
+            $data['name'] = $organ->designationAr;
         } else {
-            $data['name'] = $organ->nameEn;
-            $data['positionName'] = $organ->designationEn;
+            // $data['name'] = $organ->nameEn;
+            $data['name'] = $organ->designationEn;
         }
+            $data['positionName'] = '';
+
 
         if (file_exists(public_path('storage/uploads/picture/' . $organ->image))) {
             $data['imageUrl'] = url('storage/uploads/picture/' . $organ->image);
@@ -220,39 +226,70 @@ class WebController extends Controller
 
     public function requestForm($slug = 'graphic-design')
     {
-
         $totalRequest = $this->request->getLastRequest();
         $requestId = 1001;
         if (isset($totalRequest->id)) {
             $requestId = $requestId + $totalRequest->id;
         }
-        $requestIdNumber = str_replace(['{YYMM}', '{000000}'], [Carbon::now()->format('ym'), sprintf('%06d', $requestId)], self::REQUEST_NUMBER);
+        $requestIdNumber = str_replace(
+            ['{YYMM}', '{000000}'],
+            [Carbon::now()->format('ym'), sprintf('%06d', $requestId)],
+            self::REQUEST_NUMBER
+        );
+
+        $departments = Role::all()->pluck('name');
+
         if ($slug == 'graphic-design') {
-            return view('pages.form', compact('requestIdNumber', 'slug'));
+            return view('pages.form', compact('requestIdNumber', 'slug', 'departments'));
         }
+
+        return abort(404, 'Form not found');
     }
 
-    public function storeRequest($request, $slug,)
+
+    public function storeRequest($request, $slug)
     {
         try {
+
+            // Extract all form data except token
             $requestMetaData = $request->except(['_token', 'requestId']);
-            $requestData = [
-                'requestId' => $request->requestId,
-                'meta' => json_encode($requestMetaData),
-                'type' => $slug,
+
+            // Department role from form
+            // $departmentRole = $request->department;
+            $departmentRole = 'Information Technology (IT)';
+
+
+            // Find workflow users
+            $hod = User::role($departmentRole)->firstOrFail(); // required
+            $manager = User::role($departmentRole . ' Manager')->first(); // optional
+            $implementor = User::role($departmentRole . ' Implementor')->first(); // optional
+            dd($hod);
+            $args = [
+                'requestId'        => $request->requestId,
+                'meta'             => json_encode($requestMetaData),
+                'type'             => $slug,
+                'status'           => 'SUBMITTED',
+                'department_role'  => $departmentRole,
+                'hod_id'           => $hod->id,
+                'manager_id'       => $manager?->id,
+                'implementor_id'   => $implementor?->id,
+                'current_owner_id' => $hod->id, // first owner = HOD
             ];
+            // Store the request
 
-            $data = $this->request->store($requestData);
 
-            // Redirect back with tab hash
-            return redirect(url()->previous() . '#' . $slug)
-                ->with('success', 'Request has been submitted successfully');
+
+            $newRequest = $this->request->store($args);
+
+            // Optional: Notify HOD
+            // Mail::to($hod->email)->send(new NewRequestMail($newRequest));
+
+            return back()->with('success', 'Request submitted successfully');
         } catch (\Throwable $th) {
-            // Redirect back with error and tab hash
-            return redirect(url()->previous() . '#' . $slug)
-                ->with('error', $th->getMessage());
+            return back()->with('error', $th->getMessage());
         }
     }
+
 
 
     public function requestFormSubmit(Request $request, $slug)
@@ -351,5 +388,100 @@ class WebController extends Controller
         ]);
 
         return $this->storeRequest($request, $type);
+    }
+
+    public function mediaRequestSubmit(Request $request, $slug)
+    {
+        // Log::debug('Form Submitted:', $request->all());
+        // dd( $request->all());
+        $type = $request->input('tab');
+
+        $request->validate([
+            'requestDate' => 'required|max:255',
+            'requestId' => 'nullable|max:255',
+            'applicantName' => 'required',
+            'applicantContactNumber' => 'nullable|max:255',
+            'applicantEmail' => 'nullable|max:255',
+            'department' => '',
+        ],);
+
+        return $this->storeRequest($request, $type);
+    }
+
+
+    public function approveRequest($requestId, $actionByUser, $skipNext = false)
+    {
+        $requestModel = $this->request->find($requestId);
+        if (!$requestModel) {
+            throw new \Exception("Request not found");
+        }
+
+        // Only current owner can act
+        if ($requestModel->current_owner_id != $actionByUser->id) {
+            throw new \Exception("You are not allowed to approve this request");
+        }
+
+        // Workflow logic
+        if ($requestModel->current_owner_id == $requestModel->hod_id) {
+            // HOD approves
+            if ($skipNext || !$requestModel->manager_id) {
+                $requestModel->current_owner_id = $requestModel->implementor_id;
+                $requestModel->status = 'PENDING_IMPLEMENTOR';
+            } else {
+                $requestModel->current_owner_id = $requestModel->manager_id;
+                $requestModel->status = 'PENDING_MANAGER';
+            }
+        } elseif ($requestModel->current_owner_id == $requestModel->manager_id) {
+            // Manager approves
+            $requestModel->current_owner_id = $requestModel->implementor_id;
+            $requestModel->status = 'PENDING_IMPLEMENTOR';
+        } elseif ($requestModel->current_owner_id == $requestModel->implementor_id) {
+            // Implementor approves → complete
+            $requestModel->status = 'COMPLETED';
+            $requestModel->approved_at = now();
+            $requestModel->current_owner_id = null;
+        }
+
+        $requestModel->save();
+
+        return $requestModel;
+    }
+
+
+    public function approve(Request $request, $requestId)
+    {
+        $user = auth()->user();
+
+        try {
+            $skipNext = $request->input('skip_next', false);
+            $updatedRequest = $this->approveRequest($requestId, $user, $skipNext);
+
+            return back()->with('success', 'Request updated to next stage successfully');
+        } catch (\Throwable $th) {
+            return back()->with('error', $th->getMessage());
+        }
+    }
+
+
+    public function reject(Request $request, $requestId)
+    {
+        $user = auth()->user();
+        $requestModel = $this->request->find($requestId);
+
+        if ($requestModel->current_owner_id != $user->id) {
+            return back()->with('error', 'You cannot reject this request');
+        }
+
+        // Send back to previous owner (simple example)
+        if ($user->id == $requestModel->manager_id) {
+            $requestModel->current_owner_id = $requestModel->hod_id;
+            $requestModel->status = 'REJECTED_BY_MANAGER';
+        } elseif ($user->id == $requestModel->implementor_id) {
+            $requestModel->current_owner_id = $requestModel->manager_id;
+            $requestModel->status = 'REJECTED_BY_IMPLEMENTOR';
+        }
+
+        $requestModel->save();
+        return back()->with('success', 'Request rejected and sent back');
     }
 }

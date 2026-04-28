@@ -21,7 +21,7 @@
     <input type="hidden" value="{{ $requestIdNumber }}" name="requestId">
 
 
-    <div class="  px-6 py-4    mx-auto">
+    <div class="px-6 py-4 mx-auto">
         <div class="title border-2 rounded-lg border-primary mx-auto p-6">
             <div class="font-semibold text-xl text-secondary text-center font-shubuk">إسـتـــمـــارة
                 طلـــــب
@@ -36,7 +36,7 @@
                         <label for="requestDate" class="flex justify-between"><span>Date Request</span>
                             <span class="font-shubuk">تاريخ
                                 تقديم الطلب</span></label>
-                        <input type="input" class="in-input w-full" value="2025-05-26"  id="requestDate"
+                        <input type="input" class="in-input w-full" value="2025-05-26" id="requestDate"
                             name="requestDate">
                     </div>
                 </div>
@@ -69,13 +69,13 @@
                 </label>
                 <input type="text" class="in-input w-full col-span-4" id="applicantContactNumber"
                     name="applicantContactNumber" placeholder=" ">
-                <label for="applicantContactNumber" class="font-shubuk text-right">الهاتف</label>
+                <label for="applicantContactNumber" class="font-shubuk text-right">التواصل رقم</label>
             </div>
             <div class="grid grid-cols-6 gap-4 w-full items-center">
                 <label for="applicantEmail" class="whitespace-nowrap">Applicant e-mail </label>
                 <input type="email" class="in-input w-full col-span-4" id="applicantEmail" name="applicantEmail"
                     placeholder=" ">
-                <label for="" class="font-shubuk text-right">الإيميل</label>
+                <label for="" class="font-shubuk text-right">البريد الإلكرتوني</label>
             </div>
             <div class="grid grid-cols-6 gap-4 w-full items-center">
                 <label for="department">Department </label>
@@ -85,10 +85,10 @@
             </div>
 
             <div class="grid grid-cols-6 gap-4 w-full items-center">
-                <label for="department">Department and Section</label>
+                <label for="department">Management</label>
                 <input type="text" class="in-input w-full col-span-4" id="department" name="department"
                     placeholder=" ">
-                <label for="department" class="font-shubuk text-right">القسم</label>
+                <label for="department" class="font-shubuk text-right">الإدارة</label>
             </div>
         </div>
 
@@ -157,24 +157,31 @@
             </div>
 
             <div class="grid grid-cols-3 justify-between mt-2 hidden" id="preRequest">
-                <label for="deliveryDate" class="whitespace-nowrap">Previous Request# </label>
+                <label for="deliveryDate" class="whitespace-nowrap"> Previous order number
+                </label>
                 <input type="input" class="in-input w-full" name="deliveryDate">
-                <label for="deliveryDate" class="whitespace-nowrap text-right font-shubukt"> تاريـخ
-                    الاحتيـاج
+                <label for="deliveryDate" class="whitespace-nowrap text-right font-shubukt"> رقم الطلب السابق
                 </label>
             </div>
 
             <div class="grid grid-cols-3 justify-between mt-2">
                 <label for="deliveryDate" class="whitespace-nowrap">Delivery date </label>
                 <input type="date" class="in-input w-full" id="deliveryDate" name="deliveryDate">
-                <label for="deliveryDate" class="whitespace-nowrap text-right font-shubukt"> تاريـخ
-                    الاحتيـاج
+                <label for="deliveryDate" class="whitespace-nowrap text-right font-shubukt"> تاريـخ التسليم
                 </label>
             </div>
+            <div class="flex flex-col">
+                <label for="">&nbsp;</label>
+                <small class="text-secondary text-center font-shubuk">هذا الطلب للتصميم فقط حيث لا هذا الطلب للتصميم
+                    فقط حيث لايشمل وقت الطباعة أو التصحيح أو أي آلية تطبيق أخرى أو إجراءات المشرتريات
+
+                </small>
+                <small class="text-secondary text-center">Design delivery date only. Not including print time /
+                    production or any other application</small>
+            </div>
             <div class="">
-                <div class="flex justify-between mb-2"><span>Type of the request</span>
-                    <span class="font-shubuk">الطــــــــلب
-                        طـــبيــــــــعة
+                <div class="flex justify-between mb-2"><span> Order status</span>
+                    <span class="font-shubuk">طبيعة الطلب
                     </span>
                 </div>
 
@@ -182,8 +189,8 @@
                     <div class="flex items-center justify-between w-full mx-auto">
                         <label for="urgent">Urgent </label>
                         <div class="in-checkbox">
-                            <input type="checkbox" name="urgencyType" value="urgent" id="urgent"
-                                data-id="justification" class="subscribe">
+                            <input type="checkbox" name="urgencyType" value="urgent" id="urgentmedia"
+                                data-id="justificationmedia" class="subscribe">
                             <label for="urgent"></label>
                         </div>
                         <label for="urgent" class="font-shubuk"> عاجــــل</label>
@@ -192,34 +199,18 @@
                     <div class="flex items-center justify-between w-full mx-auto">
                         <label for="normal">Normal</label>
                         <div class="in-checkbox">
-                            <input type="checkbox" name="urgencyType" value="normal" id="normal"
-                                data-id="justification" class="subscribe" checked>
+                            <input type="checkbox" name="urgencyType" value="normal" id="normalmedia"
+                                data-id="justificationmedia" class="subscribe" checked>
                             <label for="normal"> </label>
                         </div>
                         <label for="normal" class="font-shubuk">عــــادي</label>
                     </div>
                 </div>
             </div>
-            <div class="flex flex-col">
-                <label for="">&nbsp;</label>
-                <small class="text-secondary text-center font-shubuk">هذا الطلب للتصميم فقط حيث لا يشمل
-                    وقت الطباعة
-                    أو
-                    التصنيع أو أية
-                    آلية
-                    تطبيق أخرى
-                </small>
-                <small class="text-secondary text-center">This request is for design only and does not
-                    include
-                    printing
-                    time,
-                    manufacturing or any
-                    other application
-                    mechanism</small>
-            </div>
+
         </div>
 
-        <div id="justification" style="display: none">
+        <div id="justificationmedia" style="display: none">
             <div
                 class="bg-primary mt-4 px-4 py-2 font-medium text-md rounded-md text-white flex items-center justify-between gap-2">
                 <span>Justification for the Urgent Request </span> <span class="font-shubuk">مبررات
@@ -249,6 +240,7 @@
             class="bg-primary mt-4 px-4 py-2 font-medium text-md rounded-md text-white flex items-center justify-between gap-2">
             <span>REQUESTS </span> <span class="font-shubuk">الطلبات</span>
         </div>
+
         <div class="grid grid-cols-4 gap-4 mt-2">
             <div class="in-checkbox ch-ar">
                 <input type="checkbox" name="requestType[]" value="Vehicle Branding" id="vh">
@@ -282,11 +274,11 @@
                 <label for="certificate" class="block"> <span class="font-shubuk">تصميم
                         الشهادات</span> <br> Certificate </label>
             </div>
-            <div class="in-checkbox ch-ar">
+            {{-- <div class="in-checkbox ch-ar">
                 <input type="checkbox" name="requestType[]" value="Presentation" id="presentation">
                 <label for="presentation" class="block"> <span class="font-shubuk">تصميم عروض
                         تقديمية</span> <br> Presentation</label>
-            </div>
+            </div> --}}
             <div class="in-checkbox ch-ar">
                 <input type="checkbox" name="requestType[]" value="Letterhead" id="letterhead">
                 <label for="letterhead" class="block"> <span class="font-shubuk">تصميم أوراق
@@ -299,17 +291,35 @@
                     <span class="font-shubuk">شرح موجز عن الطلب</span>
                 </label>
                 <textarea class="in-input" cols="2" row="2" id="brief" name="brief" placeholder="Brief"></textarea>
-                <small class="text-secondary text-center">
-                    A meeting with department is required In the case of requesting a new corporate
-                    identity.
-                    <br>
-                    <span class="font-shubuk">
-                        في حـال طلـب تصميـم هويـة بصريـة جديـدة يجب تحديـد اجتماع مـع الإدارة لمناقشـة
-                        الطلـب
-                        وتحديـد
-                        المتطلبات.
-                    </span>
-                </small>
+            </div>
+            <div class="col-span-4 grid grid-cols-6 gap-4">
+                <div class="flex gap-2 col-span-3">
+                    <div class=" flex   gap-2">
+                        <label for="content_certified" class="block"> <span class="font-shubuk text-nowrap">المحتوى
+                                معتمد
+                            </span><br> <span class="text-nowrap">content certified</span></label>
+                        <input type="text" class="in-input" name="content_certified" id="content_certified">
+
+                    </div>
+                    <div>
+                        <input type="file">
+                    </div>
+                </div>
+                <div class="col-span-3">
+                    <small class="text-secondary text-center">
+                        <span class="font-shubuk">
+                            في حـال طلـب تصميـم هويـة بصريـة جديـدة يجب تحديـد اجتماع مـع الإدارة لمناقشـة
+                            الطلـب
+                            وتحديـد
+                            المتطلبات.
+                        </span>
+                        <br>
+                        A meeting with department is required In the case of requesting a new corporate
+                        identity.
+
+
+                    </small>
+                </div>
             </div>
 
             <div dir="rtl"
@@ -321,9 +331,10 @@
                                 (بوب-آب)</span> </label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="popupContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="popupContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">المحتوى | عربي - انجلزيي</span>
+                            <span>Content | Arabic - English</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="popupContent" name="popup[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -356,9 +367,10 @@
                         </label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="notebookContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="notebookContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">رشح موجز عن الطلب</span>
+                            <span>Brief</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="notebookContent" name="notebook[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -406,9 +418,10 @@
                         </label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="flyerContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="flyerContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">المحتوى | عربي - انجلزيي</span>
+                            <span>Content | Arabic - English</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="flyerContent" name="flyer[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -451,9 +464,10 @@
                                 آب</span></label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="rollUpContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="rollUpContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">المحتوى | عربي - انجلزيي</span>
+                            <span>Content | Arabic - English</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="rollUpContent" name="rollUp[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -490,9 +504,10 @@
                                 class="font-shubuk">كتيب</span></label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="brochureContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="brochureContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">المحتوى | عربي - انجلزيي</span>
+                            <span>Content | Arabic - English</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="brochureContent" name="brochure[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -512,7 +527,7 @@
                             Horizontal <span class="font-shubuk">عرضي</span>
                         </label>
                     </div>
-                    <div class="in-checkbox ch-ar">
+                    {{-- <div class="in-checkbox ch-ar">
                         <input type="checkbox" name="brochure[size]" value="Number of pages" id="noOfPageBrochure">
                         <label for="noOfPageBrochure" class="block">
                             Number of pages
@@ -524,6 +539,21 @@
                         <label for="sizeBrochure" class="block">
                             Size
                             <span class="font-shubuk">المقاس</span>
+                        </label>
+                    </div> --}}
+
+                    <div class=" flex gap-2">
+                        <input type="text" name="brochure[numPages]" value="" id="height"
+                            class="border border-gray-400 bg-[#e9edff] rounded-none p-1 h-[28px] w-[40px]">
+                        <label for="height" class="block text-base/4">Number of pages<br>
+                            <span class="font-shubuk">عدد الصفحات</span>
+                        </label>
+                    </div>
+                    <div class=" flex gap-2">
+                        <input type="text" name="brochure[size]" value="" id="width"
+                            class="border border-gray-400 bg-[#e9edff] rounded-none p-1 h-[28px] w-[40px]">
+                        <label for="width" class="block text-base/4">
+                            Size <br><span class="font-shubuk">المقاس</span>
                         </label>
                     </div>
                 </div>
@@ -537,9 +567,10 @@
                         </label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="bannerContent" class="d-flex justify-content-between">
-                            <span>Content</span>
-                            <span class="font-shubuk">المحتوى</span> </label>
+                        <label for="bannerContent" class="d-flex justify-content-between text-xs mt-3 font-medium">
+                            <span class="font-shubuk">المحتوى | عربي - انجلزيي</span>
+                            <span>Content | Arabic - English</span>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="bannerContent" name="banner[content]"
                             placeholder="Content"></textarea>
                         <input type="file" class="mt-2">
@@ -559,16 +590,18 @@
                             Digital <span class="font-shubuk">إليكترونية</span>
                         </label>
                     </div>
-                    <div class="in-checkbox ch-ar">
-                        <input type="checkbox" name="banner[size]" value="Height" id="height">
-                        <label for="height" class="block">
-                            Height <span class="font-shubuk">الارتفاع</span>
+                    <div class=" flex gap-2">
+                        <input type="text" name="banner[height]" value="" id="height"
+                            class="border border-gray-400 bg-[#e9edff] rounded-none p-1 h-[28px] w-[50px]">
+                        <label for="height" class="block text-base/4">
+                            Height <br><span class="font-shubuk">الارتفاع</span>
                         </label>
                     </div>
-                    <div class="in-checkbox ch-ar">
-                        <input type="checkbox" name="banner[size]" value="Width" id="width">
-                        <label for="width" class="block">
-                            Width <span class="font-shubuk">العرض</span>
+                    <div class=" flex gap-2">
+                        <input type="text" name="banner[width]" value="" id="width"
+                            class="border border-gray-400 bg-[#e9edff] rounded-none p-1 h-[28px] w-[50px]">
+                        <label for="width" class="block text-base/4">
+                            Width <br><span class="font-shubuk">العرض</span>
                         </label>
                     </div>
                 </div>
@@ -576,7 +609,7 @@
             <div dir="rtl"
                 class="col-span-2 grid grid-cols-2 gap-3 border border-gray-500 rounded-md p-4 bg-gray-50">
                 <div class="col-span-2">
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-between flex-wrap gap-4">
                         <div class="in-checkbox ch-ar">
                             <input type="checkbox" name="folderbusinessCardotherDesign[folderType]" value="1"
                                 id="folder">
@@ -597,11 +630,27 @@
                                 <br><span class="font-shubuk">تصاميم أخرى</span>
                             </label>
                         </div>
+                        <div class="in-checkbox ch-ar">
+                            <input type="checkbox" name="folderbusinessCardotherDesign[agreementDesigns]"
+                                value="1" id="otherDesign">
+                            <label for="otherDesign" class="block">Agreement designs
+                                <br><span class="font-shubuk">تصاميم الاتفاقيات</span>
+                            </label>
+                        </div>
+                        <div class="in-checkbox ch-ar">
+                            <input type="checkbox" name="folderbusinessCardotherDesign[socialMediaPoster]"
+                                value="1" id="otherDesign">
+                            <label for="otherDesign" class="block">social media posters
+                                <br><span class="font-shubuk">بوسرتات التواصل الإجتماعي </span>
+                            </label>
+                        </div>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="folderbusinessCardotherDesignContent" class="d-flex justify-content-between">
+                        <label for="folderbusinessCardotherDesignContent"
+                            class="d-flex font-medium text-xs mt-4 justify-content-between">
+                            <span class="font-shubuk">شرح موجز عن الطلب</span>
                             <span>Brief</span>
-                            <span class="font-shubuk">شرح موجز عن الطلب</span> </label>
+                        </label>
                         <textarea class="in-input" cols="2" row="2" id="folderbusinessCardotherDesignContent"
                             name="folderbusinessCardotherDesign[content]" placeholder="Brief"></textarea>
                         <input type="file" class="mt-2">
@@ -618,7 +667,8 @@
                         </label>
                     </div>
                     <div class="form-group col-span-4">
-                        <label for="uniformDesignContent" class="d-flex justify-content-between">
+                        <label for="uniformDesignContent"
+                            class="d-flex font-medium text-xs mt-4 justify-content-between">
                             <span>Brief</span>
                             <span class="font-shubuk">شرح موجز عن الطلب </span> </label>
                         <textarea class="in-input" cols="2" row="2" id="uniformDesignContent" name="uniformDesign[content]"
@@ -646,6 +696,13 @@
                             T-shirt
                         </label>
                     </div>
+                    <div class="in-checkbox ch-ar">
+                        <input type="checkbox" name="uniformDesign[Other]" value="Other" id="Other">
+                        <label for="tshirt" class="block">
+                            <span class="font-shubuk">أخرى</span><br>
+                            Other
+                        </label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -655,6 +712,7 @@
             <span>Requesting department approval </span> <span class="font-shubuk">اعتماد الإدارة
                 الطالبة</span>
         </div>
+
         <div class="grid grid-cols-2 gap-4 mt-2">
             <div class="grid grid-cols-3 col-span-2 justify-between items-center">
                 <label for="termsAndConditions">All terms have been read below </label>
@@ -667,20 +725,21 @@
                 <label for="new" class="text-right font-shubuk"> تم قراءة جميع الشروط أدناه
                 </label>
             </div>
-            <div class="col-span-2 flex justify-between">
-                <span>Department Manager</span>
-                <span class="font-shubuk"> مدير
-                    الإدارة
-                </span>
-            </div>
+
             <div class="border border-secondary rounded-md p-4">
                 <div class="mb-4">Signature - <span class="font-shubuk">التوقيع</span></div>
                 <button type="button" class="clear-btn" data-target="signature-pad-1">Clear</button>
                 <canvas id="signature-pad-1" width="400" height="150" style="border:1px solid #ccc;"></canvas>
                 <input type="hidden" name="departmentManager[signature]" id="managerSignature">
             </div>
-            <div class=" border border-secondary rounded-md p-4">
-                <div class="mb-4">Date - <span class="font-shubuk">التاريخ</span></div>
+            <div
+                class=" border border-secondary rounded-md p-4 flex items-center justify-center flex-col gap-4 text-center">
+                <div class="col-span-2  ">
+                    <span>Name of the Department Manager</span> <span class="font-shubuk"> الإدارة مدير أسم
+
+                    </span>
+                </div>
+                <div class=" ">Date - <span class="font-shubuk">التاريخ</span></div>
                 <input type="date" name="departmentManager[date]" class="in-input">
             </div>
         </div>
@@ -691,6 +750,7 @@
             <span class="font-shubuk">اعتماد إدارة
                 التسويق و الاتصال </span>
         </div>
+
         <div class="grid grid-cols-2 gap-4 mt-2">
             {{-- <div class="col-span-2">Department Manager / مدير الإدارة </div> --}}
             <div class="border border-secondary rounded-md p-4  ">
@@ -699,8 +759,9 @@
                 <canvas id="signature-pad-2" width="400" height="150" style="border:1px solid #ccc;"></canvas>
                 <input type="hidden" name="marketing[signature]" id="marketingSignature">
             </div>
-            <div class=" border border-secondary rounded-md p-4">
-                <div class="mb-4">Date - <span class="font-shubuk">التاريخ</span></div>
+            <div
+                class=" border border-secondary rounded-md p-4 flex items-center justify-center flex-col gap-4 text-center">
+                <div>Date - <span class="font-shubuk">التاريخ</span></div>
                 <input type="date" name="marketing[date]" class="in-input">
             </div>
         </div>
@@ -711,16 +772,17 @@
                 قبل وحدة
                 التصميم</span>
         </div>
+
         <div class="grid grid-cols-1 gap-4 mt-2">
             <div class="form-group">
-                <label for="requestNumber" class="flex justify-between"><span>Request number</span>
-                    <span class="font-shubuk">رقم
-                        الطلب </span></label>
+                <label for="requestNumber" class="flex justify-between"><span>Comments</span>
+                    <span class="font-shubuk">ملاحظات </span></label>
                 <textarea class="in-input" cols="2" row="2" name="requestNumber" id="requestNumber">{{ $requestIdNumber }}</textarea>
             </div>
         </div>
+
         <div class="mt-2">
-            <div class="in-checkbox   col-span-2">
+            <div class="in-checkbox col-span-2">
                 <input type="checkbox" class="in-input" id="terms" name="terms" value="1">
                 <label for="terms">
                     <span>I agree to <a href="#tandc" class="text-secondary modal-in">terms and
@@ -728,6 +790,7 @@
                 </label>
             </div>
         </div>
+
         <div class="flex justify-end mt-4">
             <button class="btn-blue">Submit</button>
         </div>

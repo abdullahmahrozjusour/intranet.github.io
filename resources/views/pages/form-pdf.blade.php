@@ -13,7 +13,7 @@
     <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     <meta name="referrer" content="no-referrer">
-    <link rel="icon" type="image/x-icon" href="{{ asset('theme/media/images/favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('theme/media/images/favicon.png') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/slick.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/jquery-ui.css') }}" />
     <script src="{{ asset('assets/js/tailwindcss.js') }}"></script>
@@ -242,9 +242,10 @@
         /* .in-checkbox input::checked + label:after {
        
     } */
-     body{
-        background: #222;   
-     }
+        body {
+            background: #222;
+        }
+
         @media print {
             * {
                 -webkit-print-color-adjust: exact !important;
@@ -307,10 +308,11 @@
                 margin-top: 130px;
             }
         }
-        #wrapper{
+
+        #wrapper {
             max-width: 900px;
             margin: 0 auto;
-            
+
         }
     </style>
     <title>Intranet</title>

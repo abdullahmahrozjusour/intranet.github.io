@@ -98,12 +98,11 @@
                 </div>
             </div>
 
-            <div class=" grid grid-cols-5 gap-4 w-full items-center">
+            <div class="grid grid-cols-5 gap-4 w-full items-center">
                 <label for="department" class="whitespace-nowrap col-span-2">Requester Department: </label>
                 <input type="text" class="in-input w-full col-span-3" id="department" name="department"
                     placeholder="">
-            </div>
-
+            </div> 
 
             <div class=" grid grid-cols-5 gap-4 w-full items-center">
                 <label for="signature" class="whitespace-nowrap col-span-2">Approved by / Signature:</label>
@@ -114,8 +113,7 @@
 
             <div class=" grid grid-cols-5 gap-4 w-full items-center">
                 <label for="aprDepartment" class="whitespace-nowrap col-span-2">Approval Department </label>
-                <input type="text" class="in-input w-full col-span-3" id="aprDepartment" name="aprDepartment"
-                    placeholder="">
+                <input type="text" class="in-input w-full col-span-3" id="aprDepartment" name="aprDepartment" placeholder="">
             </div>
 
             <div class=" grid grid-cols-5 gap-4 w-full items-center">

@@ -86,8 +86,7 @@
                         <div class="mb-10 fv-row fv-plugins-icon-container">
                             <label class="required form-label">News Image</label>
                             <input type="file" name="image"
-                                class="form-control form-control-lg form-control-solid rounded" placeholder="News Image"
-                                value="{{ $data['image'] ?? old('image') }}">
+                                class="form-control form-control-lg form-control-solid rounded" placeholder="News Image">
                             @error('image')
                             <span class="text-danger">{{ $errors->first('image') }}</span>
                             @enderror
