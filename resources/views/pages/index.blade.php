@@ -4,11 +4,18 @@
     <div class="header-home xl:min-h-[520px]">
         <div class="container ">
             <div class="flex md:justify-between md:items-end flex-col md:flex-row gap-4 mb-4 md:gap-0 lg:mb-0">
-                <div class="md:w-[60%] md:max-w-[420px] flex flex-col items-start text-white self-center">
+                <div class="md:w-[60%] md:max-w-[420px] flex flex-col items-start text-white self-center bg-[#333]/10 px-6 py-8 ">
                     <h1 class="lg:text-5xl text-2xl font-bold"><u class="text-secondary font-extrabold">CEO</u> Message
                     </h1>
                     <div class="mt-6 text-lg">
-                        {!! html_entity_decode(Str::words($data['ceoMessage'][0]['descEn'], 26, '...')) !!}
+                        @php
+                            $desc =
+                                app()->getLocale() == 'ar'
+                                    ? $data['ceoMessage'][0]['descAr'] ?? ''
+                                    : $data['ceoMessage'][0]['descEn'] ?? '';
+                        @endphp
+
+                        {!! html_entity_decode(\Illuminate\Support\Str::words($desc, 26, '...')) !!}
                     </div>
 
                     <div class="flex gap-2 ">
@@ -26,10 +33,10 @@
                 <div class="lg:max-w-[350px] md:max-w-[300px] md:w-[50%] relative min-h-[370px]">
                     <div class="bg-white rounded-lg max-w-[350px] md:ml-auto w-full mx-auto md:absolute top-20">
                         <div class="c-header px-4 py-2">
-                            <div class="font-semibold text-2xl">Announcement</div>
+                            <div class="font-semibold text-2xl">{{ __('Announcement') }}</div>
                             <div class="bg-secondary rounded-xl px-2 py-1 text-white text-sm">
                                 <i class="fa-solid fa-circle-info"></i>
-                                Announcement from admin or leader
+                                {{ __('Announcement from admin or leader') }}
                             </div>
                         </div>
                         <div class="c-body flex flex-col gap-2 px-4 py-2 overflow-auto max-h-[345px]">
@@ -43,10 +50,17 @@
                                             </div>
                                             <div class="l-content w-full">
                                                 <a href="#ac{{ $key }}"
-                                                    class="font-semibold flex justify-between toggle-button">{{ $item['titleEn'] }}
+                                                    class="font-semibold flex justify-between toggle-button">
+                                                    {{-- {{ $item['titleEn'] }} --}}
+                                                    {{ lang() == 'ar' && !empty($item['titleAr']) ? $item['titleAr'] : $item['titleEn'] }}
                                                     <span class="fa-solid fa-chevron-down"></span></a>
                                                 <div id="ac{{ $key }}" class="hidden">
-                                                    <div class="text-sm">{{ $item['descEn'] }}</div>
+                                                    <div class="text-sm">
+                                                        {{-- {{ $item['descEn'] }} --}}
+
+                                                        {{ lang() == 'ar' && !empty($item['descAr']) ? $item['descAr'] : $item['descEn'] }}
+
+                                                    </div>
                                                     <div class="text-xs mt-2">
                                                         {{ \Carbon\Carbon::parse($item['date'])->format('M d, Y') }}</div>
                                                 </div>
@@ -57,7 +71,7 @@
                             @else
                                 <div
                                     class="border-secondary border-2 px-4 py-2 text-secondary text-lg rounded-lg font-semibold">
-                                    No Announcements Listed !
+                                    {{ __('No Announcements Listed !') }}
                                 </div>
                             @endif
 

@@ -1,4 +1,4 @@
-<html lang="en">
+<html lang="{{ $lang }}" dir="{{ $lang == 'en' ? 'ltr' : 'rtl' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -35,25 +35,26 @@
                             <img src="{{ url('assets/imgs/logo.png') }}" class="lg:max-h-14 max-h-12" alt="">
                         </a>
                     </div>
-                    <div class="nav ml-12">
+                    <div class="nav ms-12">
                         <ul class="menu order-2 lg:order-1" id="menu">
                             <li class="@if (\Request::is('/')) active @endif"><a
                                     href="{{ route('home') }}">Home</a>
                             </li>
                             <li>
-                                <a>About</a>
+                                <a>{{ __('About') }}</a>
                                 <ul class="sub-menu">
                                     <li class="@if (\Request::is('organization')) active @endif"><a
-                                            href="{{ route('organization') }}">Organization</a></li>
+                                            href="{{ route('organization') }}">{{ __('Organization') }}</a></li>
                                     <li class="@if (\Request::is('ourMission')) active @endif"><a
-                                            href="{{ route('ourMission') }}">Our mission </a></li>
+                                            href="{{ route('ourMission') }}">{{ __('Our Mission') }}</a></li>
                                     <li class="@if (\Request::is('boardOfDirector')) active @endif"><a
-                                            href="{{ route('boardOfDirector') }}">Board of Directors</a></li>
+                                            href="{{ route('boardOfDirector') }}">{{ __('Board of Directors') }}</a>
+                                    </li>
                                 </ul>
                             </li>
                             {{-- <li class=""><a href="/request/graphic-design">Forms</a></li> --}}
                             <li class="@if (\Request::is('usefulContacts')) active @endif"><a
-                                    href="{{ route('usefulContacts') }}">Contacts</a></li>
+                                    href="{{ route('usefulContacts') }}">{{ __('Contacts') }}</a></li>
 
                             {{-- <li class="@if (\Request::segment(1) == 'request') active @endif"><a
                                     href="{{ route('request',['graphic-design']) }}">Request</a></li> --}}
@@ -64,7 +65,7 @@
                 <div class="flex gap-2 btn-flex relative pl-4">
                     <a class="btn-blue" href="{{ route('downloadCenter') }}">
                         <img src="{{ url('assets/imgs/download.svg') }}" alt="">
-                        <span>Download Center</span>
+                        <span>{{ __('Download Center') }}</span>
                     </a>
 
 
@@ -75,10 +76,13 @@
                                 $policyAndProcedure['Procedures']['titleEn'] }}</a> @endif
                         </div> --}}
                     <a class="btn-white whitespace-nowrap modal-in" href="#policesProceduresModal">
-                        Policies & Procedures
+                        {{ __('Policies & Procedures') }}
                     </a>
                     <div class="relative">
-                        <a class="lang-switch gap-2" href="https://jusour.qa/switch-language/ar">
+                        @php
+                            $language = $lang == 'en' ? 'ar' : 'en';
+                        @endphp
+                        <a class="lang-switch gap-2" href="{{ route('switch.lang', $language) }}">
                             <svg width="34" height="34" viewBox="0 0 16 16" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -148,38 +152,39 @@
                 <div class="col-span-6 text-start">
                     <div class="button-logo-wrap justify-start flex flex-col items-start">
                         <img class="footer-logo img-fluid mt-0 mt-lg-4"
-                            src="https://jusour.qa/web/assets/images/logo-footer.png" alt=""> 
+                            src="https://jusour.qa/web/assets/images/logo-footer.png" alt="">
                     </div>
                 </div>
-                 
+
                 <div class="col-span-3 col-lg-2">
-                    <h5 class="text-white mb-3 lg:mb-4 mt-4 lg:mt-4 font-bold text-xl">Useful Links </h5>
+                    <h5 class="text-white mb-3 lg:mb-4 mt-4 lg:mt-4 font-bold text-xl">{{ __('Useful Links') }}</h5>
                     <ul class="footer-menu" id="footer-menu-list">
-                        <li><a class="nav-item" href="https://iaifgs.fa.ocs.oraclecloud.com/fscmUI/faces/FuseWelcome">ERP</a>
+                        <li><a class="nav-item"
+                                href="https://iaifgs.fa.ocs.oraclecloud.com/fscmUI/faces/FuseWelcome">{{ __('ERP') }}</a>
                         </li>
-                        <li><a class="nav-item" href="{{ url('/organization') }}">Jusour Mobile App</a>
+                        <li><a class="nav-item" href="{{ url('/') }}">{{ __('Jusour Mobile App') }}</a>
                         </li>
-                        <li><a class="nav-item" href="{{ url('/boardOfDirector') }}">Privilege Card Mobile App</a>
-                        </li>    
+                        <li><a class="nav-item" href="{{ url('/') }}">{{ __('Privilege Card Mobile App') }}</a>
+                        </li>
                     </ul>
                 </div>
                 <div class="col-12 lg:col-span-4 xl:col-span-3">
-                    <h5 class="text-white mb-3 lg:mb-4 mt-4 lg:mt-4 font-bold text-xl">Contact</h5>
+                    <h5 class="text-white mb-3 lg:mb-4 mt-4 lg:mt-4 font-bold text-xl">{{ __('Contact') }}</h5>
                     <div class="footer-address">
                         <ul>
                             <li>
-                                <p class="d-flex align-items-center text-white mb-0">Email : </p><span> <a
-                                        class="text-white" href="mailto:info@jusour.qa">info@jusour.qa</a></span>
+                                <p class="d-flex align-items-center text-white mb-0">{{ __('Email') }} : </p><span>
+                                    <a class="text-white" href="mailto:info@jusour.qa">info@jusour.qa</a></span>
                             </li>
                             <li>
-                                <p class="d-flex align-items-center text-white mb-0">Phone : </p><span> <a
-                                        class="text-white" dir="ltr" href="tel:+974 44011044">+974
+                                <p class="d-flex align-items-center text-white mb-0">{{ __('Phone') }} : </p><span>
+                                    <a class="text-white" dir="ltr" href="tel:+974 44011044">+974
                                         44011044</a></span>
                             </li>
                             <li>
-                                <p class="d-flex align-items-center text-white mb-0">Address : </p><span><a
-                                        class="text-white" target="_blank"
-                                        href="https://maps.app.goo.gl/e8c1Qngf7Ak8zKZQ7">Doha Tower</a></span>
+                                <p class="d-flex align-items-center text-white mb-0">{{ __('Address') }} : </p>
+                                <span><a class="text-white" target="_blank"
+                                        href="https://maps.app.goo.gl/e8c1Qngf7Ak8zKZQ7">{{ __('Doha Tower') }}</a></span>
                             </li>
                         </ul>
                     </div>
@@ -241,7 +246,7 @@
         <div class="container pt-3 lg:pt-8 border-t border-white">
             <div class="row">
                 <div class="col-12 col-md-12 col-lg-12 d-flex justify-content-md-end">
-                    <p class="text-white">© 2026 Jusour. All Rights Reserved.</p>
+                    <p class="text-white">© 2026 {{ __('Jusour. All Rights Reserved.') }}</p>
                 </div>
             </div>
         </div>
@@ -261,7 +266,7 @@
         <div class="overlay-modal fixed left-0 right-0 top-0 bottom-0 h-full w-full bg-black/50"></div>
         <div class="max-w-[550px] w-full mx-auto rounded-lg overflow-hidden relative ">
             <div class="bg-secondary relative text-center font-semibold text-2xl flex justify-center p-2 text-white">
-                Policies & Procedures
+                {{ __('Policies & Procedures') }}
                 <a class="text-white absolute right-4 close-in" href="#policesProceduresModal"><i
                         class="fa-solid fa-xmark"></i></a>
             </div>
@@ -275,13 +280,16 @@
                                 <a
                                     @if ($pp['titleEn'] == 'Policies') href="{{ route('policy', [$key]) }}" class="btn-blue"
                                 @elseif($pp['titleEn'] == 'Procedures') href="{{ route('procedure', [$key]) }}"
-                                class="btn-white" @endif>{{ $pp['titleEn'] }}</a>
+                                class="btn-white" @endif>
+                                    {{-- {{ $pp['titleEn'] }} --}}
+                                    {{ lang() == 'ar' && !empty($pp['titleAr']) ? $pp['titleAr'] : $pp['titleEn'] }}
+                                </a>
                             @endforeach
                         </div>
                     @endforeach
                 </div>
                 <div class="border-t border-t-black/25 px-8 py-2 flex justify-end">
-                    <a class="btn-white close-in" href="#policesProceduresModal">Close</a>
+                    <a class="btn-white close-in" href="#policesProceduresModal">{{ __('Close') }}</a>
                 </div>
             </div>
         </div>

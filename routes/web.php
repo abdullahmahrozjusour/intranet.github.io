@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,16 @@ use Illuminate\Support\Facades\Route;
 */
 
 include('website/index.php');
+
+Route::get('/switch-lang/{lang}', function ($lang) {
+    if (! in_array($lang, ['en', 'ar'])) {
+        abort(400);
+    }
+ 
+    session()->put('locale', $lang);
+    App::setLocale($lang);
+    return redirect()->back();
+})->name('switch.lang');
 
 Route::group(['as' => 'admin.', 'prefix' => 'admin'], function () {
     include('admin/auth.php');

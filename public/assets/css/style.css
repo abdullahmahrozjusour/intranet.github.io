@@ -22,7 +22,8 @@ body {
 }
 
 .header-home {
-    background: url(../imgs/482003-Doha-And-Vicinity.jpg.webp) #202e5d no-repeat top center;
+    background: url(../imgs/morning-view-doha-city-qatar-middle-east.jpg) #202e5d no-repeat top center;
+    background-size: cover;
 }
 
 .container {

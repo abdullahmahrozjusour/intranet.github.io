@@ -6,6 +6,7 @@ use App\Constants\Status;
 use App\Constants\Type;
 use App\Models\Modal;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -35,10 +36,13 @@ class ViewComposerServiceProvider extends ServiceProvider
 
         View::composer(['layouts.master_layout'], function ($view){
 
+            $lang = session('locale');
+            // $lang = app()->setLocale($lang);
             $modalData = Modal::where('status',Status::STATUS_ACTIVE)->get()
             ->groupBy('type')->toArray();
 
             $view->with('modalData', $modalData);
+            $view->with('lang', $lang);
         });
 
     }
